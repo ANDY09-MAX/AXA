@@ -1,0 +1,326 @@
+<!-- index2.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuerdos♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 15%, #315fa7 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 80%, #683f9b 0%, transparent 40%),
+      linear-gradient(135deg, #081a36, #153d70, #25184f);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .6;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+      radial-gradient(2px 2px at 70% 20%, #b9dcff 99%, transparent),
+      radial-gradient(1px 1px at 40% 80%, white 99%, transparent);
+    background-size: 180px 180px;
+    animation: stars 12s linear infinite;
+}
+
+@keyframes stars {
+    to { transform: translateY(-180px); }
+}
+
+header {
+    text-align: center;
+    padding: 80px 20px 45px;
+    position: relative;
+}
+
+header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: normal;
+    color: #d8eaff;
+    text-shadow: 0 0 15px #75baff, 0 0 35px #8b72ff;
+    animation: reveal 1.5s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        filter: blur(15px);
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #c8dfff;
+    margin-top: 15px;
+}
+
+.decoration {
+    color: #a9d8ff;
+    font-size: 19px;
+    margin-top: 20px;
+    letter-spacing: 8px;
+}
+
+.gallery {
+    width: min(1050px, 90%);
+    margin: 30px auto 70px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.photo {
+    padding: 13px 13px 35px;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #f4f7ff, #d4e3ff);
+    box-shadow: 0 15px 40px #0006, 0 0 25px #80baff33;
+    transform: rotate(-3deg);
+    transition: .5s;
+    color: #243c69;
+    position: relative;
+}
+
+.photo:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.photo:nth-child(3) {
+    grid-column: 1 / 3;
+    width: 70%;
+    justify-self: center;
+    transform: rotate(-2deg);
+}
+
+.photo:hover {
+    transform: rotate(0) scale(1.035);
+    z-index: 2;
+    box-shadow: 0 15px 45px #78baff66;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #a7c9f7, #7d92d6);
+}
+
+.photo:nth-child(3) img {
+    height: 380px;
+}
+
+.caption {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    padding-top: 12px;
+    font-size: 29px;
+    color: #354e83;
+}
+
+.back {
+    text-align: center;
+    padding: 20px 20px 80px;
+}
+
+.back a {
+    display: inline-block;
+    padding: 15px 32px;
+    border: 1px solid #b5d9ff;
+    border-radius: 40px;
+    background: linear-gradient(100deg, #386ab9, #7555b8);
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 0 25px #638bff66;
+    transition: .3s;
+}
+
+.back a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #a1caff;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #b6d1ef;
+}
+
+.music {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    border: 1px solid #a8d4ff;
+    border-radius: 50px;
+    padding: 12px 18px;
+    background: #182f63dd;
+    color: white;
+    cursor: pointer;
+}
+
+.spark {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    font-size: 23px;
+    animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+    0% { opacity: 1; transform: translate(0,0) scale(.5); }
+    100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(1.6) rotate(35deg); }
+}
+
+@media(max-width:650px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .photo:nth-child(2),
+    .photo:nth-child(3) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .photo img,
+    .photo:nth-child(3) img {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="¿Hasta Dónde Te Quiero.mp3" autoplay loop></audio>
+
+<script>
+window.addEventListener("load", () => {
+    const musica = document.getElementById("musica");
+    musica.volume = 0.5;
+    musica.play().catch(() => {
+        console.log("El navegador bloqueó la reproducción automática");
+    });
+});
+</script>
+
+<header>
+    <div class="decoration">✦ ✧ ⋆｡°✩</div>
+    <h1>Nuestros Recuerdos</h1>
+    <p>Pequeños momentos que merecen quedarse para siempre ♡</p>
+    <div class="decoration">♡ ✨ ♡ ✨ ♡</div>
+</header>
+
+<main class="gallery">
+
+    <div class="photo">
+        <img src="AXA/1.jpeg" alt="Primer recuerdo">
+        <div class="caption">Un momento especial ♡</div>
+    </div>
+
+    <div class="photo">
+        <img src="AXA/2.jpeg" alt="Segundo recuerdo">
+        <div class="caption">De esos días inolvidables ✨</div>
+    </div>
+
+    <div class="photo">
+        <video src="AXA/WhatsApp Video 2026-12-16 at 7.08.58 PM.mp4" controls autoplay muted loop playsinline
+  style="width:100%; height:auto; aspect-ratio:16/9; object-position: center top; object-position:top; max-height:420px; border-radius:4px; display:block;">
+</video>
+        <div class="caption">Siempre en mi corazón 💙</div>
+    </div>
+
+</main>
+
+<div class="back">
+    <a href="index1.html">✦ Volver a nuestra página ✦</a>
+</div>
+
+<footer>
+    Algunos recuerdos nunca dejan de brillar. ♡
+</footer>
+
+<audio id="musica" loop>
+    <source src="¿Hasta Dónde Te Quiero.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Activar música</button>
+
+<script>
+const audio = document.getElementById('musica');
+const btn = document.getElementById('musicBtn');
+
+audio.volume = 0.35;
+
+window.addEventListener('load', () => {
+    audio.play().then(() => {
+        btn.textContent = '♫ Pausar música';
+    }).catch(() => {
+        btn.textContent = '♫ Activar música';
+    });
+});
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play();
+        btn.textContent = '♫ Pausar música';
+    } else {
+        audio.pause();
+        btn.textContent = '♫ Activar música';
+    }
+}
+
+document.addEventListener('click', (e) => {
+    if (e.target.closest('button') || e.target.closest('a')) return;
+
+    const emojis = ['💙', '💜', '✨', '⭐', '💫', '♡'];
+
+    for (let i = 0; i < 7; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+
+        spark.style.setProperty('--x', (Math.random() * 160 - 80) + 'px');
+        spark.style.setProperty('--y', (Math.random() * 160 - 80) + 'px');
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 1300);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Tathiu ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 15%, #294e9b 0%, transparent 40%),
+      radial-gradient(ellipse at 85% 70%, #542b91 0%, transparent 40%),
+      linear-gradient(135deg, #07172f, #102c59, #20184b);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .65;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+      radial-gradient(2px 2px at 70% 20%, #b9dcff 99%, transparent),
+      radial-gradient(1px 1px at 40% 80%, white 99%, transparent),
+      radial-gradient(2px 2px at 90% 65%, #d5c6ff 99%, transparent);
+    background-size: 180px 180px;
+    animation: stars 12s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 20px;
+    position: relative;
+}
+
+.small-title {
+    letter-spacing: 5px;
+    color: #b8dfff;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#nombre {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(85px, 17vw, 155px);
+    font-weight: normal;
+    margin: 25px 0 5px;
+    color: #fff;
+    text-shadow: 0 0 15px #8acbff, 0 0 45px #587dff;
+    opacity: 0;
+}
+
+#nombre.visible {
+    animation: aparecer 1.4s ease forwards;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        filter: blur(20px);
+        transform: scale(.7);
+        letter-spacing: 20px;
+    }
+    60% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 2px;
+    }
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #d4e9ff;
+    margin-top: 5px;
+}
+
+.line {
+    width: 130px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #a8dfff, transparent);
+    margin: 25px;
+}
+
+.intro {
+    color: #c4d8fa;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    color: #b8dfff;
+    font-size: 12px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(9px); }
+}
+
+section {
+    width: min(1050px, 90%);
+    margin: auto;
+    padding: 65px 0;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    text-align: center;
+    color: #d5eaff;
+    text-shadow: 0 0 15px #6e9cff;
+    margin-bottom: 35px;
+}
+
+.letter {
+    padding: 35px;
+    border: 1px solid #91baff55;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #ffffff12, #ffffff07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #4975c522;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.85;
+    color: #e2edff;
+    text-align: justify;
+}
+
+.letter p {
+    margin-bottom: 22px;
+}
+
+.signature {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #b9dfff;
+    margin-top: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.anime-card {
+    padding: 9px;
+    border: 1px solid #a8caff66;
+    border-radius: 18px;
+    background: #ffffff12;
+    transition: .4s;
+}
+
+.anime-card:hover {
+    transform: translateY(-9px) scale(1.025);
+    box-shadow: 0 0 25px #83baff77;
+}
+
+.anime-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.anime-card span {
+    display: block;
+    padding: 12px 3px 5px;
+    text-align: center;
+    color: #d9eaff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+}
+
+.nav-area {
+    text-align: center;
+    padding: 30px 15px 80px;
+}
+
+.nav-button {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid #b6d9ff;
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(100deg, #386ab9, #7555b8);
+    box-shadow: 0 0 25px #638bff66;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px #a1caff;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #a9c6ec;
+    font-size: 12px;
+}
+
+.music {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    border: 1px solid #a8d4ff;
+    border-radius: 50px;
+    padding: 12px 18px;
+    background: #182f63dd;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.spark {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    font-size: 23px;
+    animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+    0% { opacity: 1; transform: translate(0,0) scale(.5); }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.6) rotate(35deg); }
+}
+
+@media(max-width:700px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .letter { padding: 22px; font-size: 19px; }
+    .anime-card img { height: 180px; }
+}
+
+@media(max-width:420px) {
+    .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="small-title">Un pequeño universo para alguien especial</div>
+    <h1 id="nombre">Tathiu</h1>
+    <div class="subtitle">Un lugar lleno de recuerdos para ti ✨</div>
+    <div class="line"></div>
+    <p class="intro">FELICES XV, MI BEBÉ ♡</p>
+    <div class="scroll">Desliza para descubrir ↓</div>
+</header>
+
+<section>
+    <h2 class="section-title">Unas palabras para ti</h2>
+
+    <div class="letter">
+
+        <p>Muy felices XV, mi bebé. Espero que pases un día hermoso, que disfrutes muchísimo y que la vida te siga regalando momentos tan lindos como vos. No sabés lo agradecida que estoy de tenerte en mi vida, sos una de las mejores coincidencias que Dios pudo poner en mi camino. Quién diría que de un comentario en TikTok, de dos personas que ni siquiera se conocían, iba a nacer una amistad tan linda y tan importante para mí. Es increíble pensar en cómo empezó todo, en cómo pasamos de ser dos desconocidas a convertirnos en personas tan importantes la una para la otra.</p>
+
+        <p>Todavía recuerdo las tantas ganas que teníamos de conocernos, lo mucho que ansiábamos ese momento y cuando finalmente nos vimos por primera vez en aquel desfile. Literalmente no podía creer que eras vos, y vos tampoco podías creer que era yo JAJAJA. Es uno de esos recuerdos que voy a guardar siempre con muchísimo cariño.</p>
+
+        <p>Quiero que sepas que sos una amiga excepcional, una persona demasiado especial para mí. Sos hermosísima, tenés un pelo precioso, unos ojos hermosos, una sonrisa que ilumina todo y una ternura que te hace todavía más linda. Pero más allá de todo eso, tenés un corazón enorme, de esos que no se encuentran fácilmente. Estoy tan orgullosa de la persona que sos y espero que nunca dudes de lo muchísimo que valés.</p>
+
+        <p>No sé si alguna vez vas a dimensionar lo importante que fuiste y seguís siendo para mí. Llegaste a mi vida en uno de mis momentos más difíciles, cuando estaba en mi punto más bajo, y sin siquiera imaginarlo terminaste salvándome de una manera que nunca voy a poder explicar del todo. Así como Naruto salvó a Gaara de su soledad, vos me salvaste a mí de una manera inexplicable. Me ayudaste a sanar cosas que ni yo sabía cómo reparar y eso es algo que voy a agradecerte toda mi vida. No tenés idea de cuánto significó para mí tenerte cuando más lo necesitaba.</p>
+
+        <p>Y aunque no hablemos todos los días, aunque a veces pasen días sin mandarnos mensajes o sin saber demasiado de la otra, quiero que sepas que eso jamás va a cambiar lo que siento por vos ni lo especial que es nuestra amistad. Porque hay conexiones que no necesitan conversaciones constantes para mantenerse vivas, y la nuestra es una de ellas. Sos de esas amistades que quiero conservar toda mi vida, de esas personas que, sin importar cuánto tiempo pase, siempre van a tener un lugar enorme en mi corazón.</p>
+
+        <p>Sos literalmente mi compañera de referencias de anime, la persona que entiende mis referencias más frikis sin necesidad de dar explicaciones, porque claramente sos lo suficientemente friki para entender JAJAJA. Sos mi Naruto de mi Gaara, mi Gon de mi Killua y una de esas personas con las que puedo compartir una parte de mí que no cualquiera entiende.</p>
+
+        <p>Quiero que la vida te devuelva multiplicado todo lo lindo que das, que cumplas cada uno de tus sueños, que nunca te falten motivos para sonreír y que siempre estés rodeada de personas que sepan valorar el corazón tan maravilloso que tenés. Ojalá pueda estar presente en muchísimos cumpleaños más, verte crecer, cumplir tus metas y celebrar cada uno de tus logros como si fueran míos.</p>
+
+        <p>Gracias por haber llegado a mi vida de la manera más random posible, por haberme acompañado, por haberme salvado y por ser esa personita tan increíble que sos. Si pudiera volver el tiempo atrás, volvería a comentar aquel video una y mil veces con tal de encontrarte nuevamente.</p>
+
+        <p>Te amo con toda mi vida, mi bebé. Nunca olvides que, sin importar la distancia, el tiempo o las circunstancias, siempre vas a tener a alguien que te quiere muchísimo, que daría todo por verte feliz y que agradece infinitamente haberte encontrado. Felices XV, mi coincidencia favorita. 🥹❤️‍🩹</p>
+
+        <div class="signature">Con muchísimo cariño ♡</div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Un pequeño mundo de anime</h2>
+
+    <div class="gallery">
+
+        <div class="anime-card">
+            <img src="img/KAGAYEMA Y SHOYO .jpg" alt="Anime 1">
+            <span>Un mundo de aventuras ✨</span>
+        </div>
+
+        <div class="anime-card">
+            <img src="img/GETO Y GOJO .jpg" alt="Anime 2">
+            <span>Momentos especiales ♡</span>
+        </div>
+
+        <div class="anime-card">
+            <img src="img/NARUTO Y GARA .jpg"Anime 3">
+            <span>Amistades inolvidables</span>
+        </div>
+
+        <div class="anime-card">
+            <img src="img/GETO Y GOJO 22222222222222222.jpg" alt="Anime 4">
+            <span>Siempre juntos 🌙</span>
+        </div>
+
+        <div class="anime-card">
+            <img src="img/NARUTO Y GARA  22222222.jpg" alt="Anime 5">
+            <span>Nuestro pequeño universo</span>
+        </div>
+
+        <div class="anime-card">
+            <img src="img/GONXKIULLA.jpg" alt="Anime 6">
+            <span>Una amistad especial</span>
+        </div>
+
+    </div>
+</section>
+
+<div class="nav-area">
+    <a href="index2.html" class="nav-button">
+        ✨ Ver nuestros recuerdos ♡
+    </a>
+</div>
+
+<footer>
+    Hecho con mucho cariño para Tathiu ♡
+</footer>
+
+<audio id="musica" loop>
+    <source src="¿Hasta Dónde Te Quiero.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Activar música</button>
+
+<script>
+window.addEventListener('load', () => {
+
+    setTimeout(() => {
+        document.getElementById('nombre').classList.add('visible');
+    }, 1800);
+
+    const audio = document.getElementById('musica');
+    audio.volume = 0.35;
+
+    audio.play().then(() => {
+        document.getElementById('musicBtn').textContent = '♫ Pausar música';
+    }).catch(() => {
+        document.getElementById('musicBtn').textContent = '♫ Activar música';
+    });
+});
+
+function toggleMusic() {
+    const audio = document.getElementById('musica');
+    const btn = document.getElementById('musicBtn');
+
+    if (audio.paused) {
+        audio.play();
+        btn.textContent = '♫ Pausar música';
+    } else {
+        audio.pause();
+        btn.textContent = '♫ Activar música';
+    }
+}
+
+document.addEventListener('click', (e) => {
+
+    if (e.target.closest('button') || e.target.closest('a')) return;
+
+    const emojis = ['💙', '💜', '✨', '⭐', '💫', '♡'];
+
+    for (let i = 0; i < 7; i++) {
+
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+
+        spark.style.setProperty('--x', (Math.random() * 160 - 80) + 'px');
+        spark.style.setProperty('--y', (Math.random() * 160 - 80) + 'px');
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 1300);
+    }
+});
+</script>
+
+</body>
+</html>
