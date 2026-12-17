@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño universo para Tathiu</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+#pantallaIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+    padding: 25px 0;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #183b75, transparent 35%),
+        radial-gradient(circle at 80% 80%, #512b83, transparent 40%),
+        linear-gradient(135deg, #030817, #101c42, #171033);
+}
+
+.estrellasIntro {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, white, transparent),
+        radial-gradient(2px 2px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 85% 65%, white, transparent),
+        radial-gradient(2px 2px at 10% 75%, white, transparent);
+    background-size: 250px 250px;
+    animation: estrellasIntro 12s linear infinite;
+}
+
+@keyframes estrellasIntro {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
+}
+
+.contenedorIntro {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 750px;
+    padding: 45px 25px;
+    border: 1px solid #8bcaff66;
+    border-radius: 30px;
+    background: #101b3be8;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #438cff55;
+    animation: aparecerIntro 2s ease;
+}
+
+@keyframes aparecerIntro {
+    from { opacity: 0; transform: translateY(35px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.etiquetaIntro {
+    color: #9edbff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.contenedorIntro h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: normal;
+    margin: 20px 0;
+    color: #c9eaff;
+    text-shadow: 0 0 15px #55baff, 0 0 35px #8a75ff;
+}
+
+.mensajeIntro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 3vw, 24px);
+    line-height: 1.8;
+    color: #e5edff;
+    margin: 20px auto 30px;
+}
+
+.mensajeIntro span {
+    color: #a9d9ff;
+    font-style: italic;
+}
+
+.botonIntro {
+    padding: 14px 35px;
+    border: 1px solid #a8d9ff;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #2866b5, #7654bb);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #659fff88;
+    transition: .3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botonIntro:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #80caff;
+}
+
+.pieIntro {
+    margin-top: 25px;
+    color: #a9bce8;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.music {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    border: 1px solid #a8d4ff;
+    border-radius: 50px;
+    padding: 12px 18px;
+    background: #182f63dd;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+</style>
+</head>
+<body>
+
+<div id="pantallaIntro">
+    <div class="estrellasIntro"></div>
+    <div class="contenedorIntro">
+        <p class="etiquetaIntro">Un universo preparado para alguien especial</p>
+        <h1>Tathiu</h1>
+        <div class="mensajeIntro">
+            Hay personas que llegan a nuestras vidas y hacen
+            que hasta los días más normales tengan algo especial.
+            <br><br>
+            Por eso quise crear un pequeño universo,
+            uno lleno de estrellas, recuerdos y palabras
+            que espero puedan sacarte una sonrisa.
+            <br><br>
+            <span>
+                Porque si el universo es infinito,
+                las formas de encontrar motivos para sonreír
+                también pueden serlo.
+            </span>
+            <br><br>
+            Esta pequeña sorpresa lleva tu nombre.
+            Espero que disfrutes cada detalle.
+        </div>
+        <a href="index2.html" class="botonIntro" id="btnEntrar">Descubrir mi sorpresa ✨</a>
+        <p class="pieIntro">HECHO CON MUCHO CARIÑO PARA TATHIU</p>
+    </div>
+</div>
+
+<audio id="musica" loop preload="auto">
+    <source src="¿Hasta Dónde Te Quiero.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Activar música</button>
+
+<script>
+const audio = document.getElementById('musica');
+const btn = document.getElementById('musicBtn');
+audio.volume = 0.35;
+
+window.addEventListener('load', () => {
+    audio.play().then(() => {
+        btn.textContent = '♫ Pausar música';
+    }).catch(() => {
+        btn.textContent = '♫ Activar música';
+    });
+});
+
+document.getElementById('btnEntrar').addEventListener('click', () => {
+    audio.play().catch(() => {});
+});
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play();
+        btn.textContent = '♫ Pausar música';
+    } else {
+        audio.pause();
+        btn.textContent = '♫ Activar música';
+    }
+}
+</script>
+
+</body>
+</html>
